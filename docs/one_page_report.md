@@ -1,14 +1,19 @@
 # Decision Report: Target two weak cells, not every store
 
-**Audience and timeline:** Regional operations director; weekly review through end of next quarter.
+## Headline
+Only **42.63%** of Whitefield–Lunch and **48.49%** of Andheri–Evening orders met the 10-minute SLA, versus **79.01%** overall and an **80%** target.
 
-**Data source and period:** Simulated orders in blinkit_sla.db, 5 Oct–1 Nov 2026; 6,000 orders (5,616 delivered; 384 cancelled). Delivered-only; delivery_minutes <= 10.
+## Audience and timeline
+Regional operations director; weekly review through the end of next quarter.
+
+## Data source and period
+Simulated orders in blinkit_sla.db, 5 Oct–1 Nov 2026; 6,000 orders (5,616 delivered; 384 cancelled). Delivered-only; delivery_minutes <= 10.
 
 ## Decision required
 Approve targeted reviews for Whitefield–Lunch and Andheri–Evening, not a blanket rider increase.
 
 ## What we found
-- Overall 79.01%, 0.99 points below target; first 7 days 80.97%, last 7 76.14% (down 4.83 points).
+- Overall 79.01%, 0.99 points below target; first 7 days 80.97%, last 7 76.14% (down 4.83 percentage points).
 - Whitefield–Lunch: 42.63% (251 delivered), weakest of 24 cells; Andheri–Evening: 48.49% (332) is second.
 - Koramangala–Evening: 59.54% (304) is third; all three are below 60% and the 80% target.
 - Fruits & Vegetables: 62.40%, versus 81.63% for Household, the next-lowest category (19.23-point gap).
