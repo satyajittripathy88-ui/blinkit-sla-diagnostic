@@ -1,0 +1,3 @@
+SELECT order_date,COUNT(delivery_minutes) delivered_orders,ROUND(SUM(within_sla)*100.0/COUNT(delivery_minutes),2) compliance_pct FROM orders GROUP BY order_date ORDER BY order_date;
+SELECT ROUND(SUM(within_sla)*100.0/COUNT(delivery_minutes),2) first_7_days_pct FROM orders WHERE order_date BETWEEN '2026-10-05' AND '2026-10-11';
+SELECT ROUND(SUM(within_sla)*100.0/COUNT(delivery_minutes),2) last_7_days_pct FROM orders WHERE order_date BETWEEN '2026-10-26' AND '2026-11-01';
