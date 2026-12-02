@@ -1,0 +1,30 @@
+name: Build and commit project artifacts
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install --upgrade pip openpyxl
+      - run: python generate_data.py
+      - run: python build_exports.py
+      - run: python build_workbook.py
+      - name: Commit generated database, exports and workbook
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+users.noreply.github.com"
+          git add blinkit_sla.db *.csv blinkit_sla_analysis.xlsx
+          if ! git diff --cached --quiet; then
+            git commit -m "Build deterministic database, CSV exports and workbook"
+            git push origin main
+          fi
